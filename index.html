@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+</head>
+<body class="bg-slate-50 font-sans text-slate-900 ">
+
+    <nav class="flex justify-between items-center p-6 max-w-7xl mx-auto">
+        <div class="flex items-center gap-2 text-blue-600 font-bold text-xl cursor-pointer" onclick="showSection('landing')">
+            <span class="bg-blue-600 text-white p-1 rounded-md text-sm">⚡</span> QuizMaster
+        </div>
+        <div class="flex gap-8 text-sm font-medium text-slate-500 items-center">
+            <a href="#" class="hover:text-blue-600" onclick="showSection('landing')">Dashboard</a>
+            <a href="#" class="hover:text-blue-600" onclick="showSection('leaderboard-section')">Leaderboard</a>
+            <div class="w-8 h-8 bg-green-100 rounded-full border border-green-200"></div>
+        </div>
+    </nav>
+    <section id="landing" class="max-w-7xl mx-auto px-6 py-12">
+        <header class="flex flex-col md:flex-row items-center mb-16">
+            <div class="md:w-1/2">
+                <h1 class="text-6xl font-extrabold leading-tight">
+                    Test Your <br><span class="text-blue-600">Knowledge.</span>
+                </h1>
+                <p class="mt-4 text-slate-500 text-lg max-w-md">
+                    Challenge yourself with dynamic quizzes across science, history, and technology.
+                </p>
+                <button onclick="document.getElementById('available-tests').scrollIntoView({behavior: 'smooth'})" 
+                        class="mt-8 bg-blue-600 text-white px-8 py-4 rounded-xl font-bold shadow-lg shadow-blue-200 hover:bg-blue-700 transition">
+                    Start Quiz ➔
+                </button>
+            </div>
+            <div class="md:w-1/2 flex justify-center relative mt-12 md:mt-0">
+                <div class="w-64 h-64 bg-blue-600 rounded-3xl flex items-center justify-center shadow-2xl">
+                    <span class="text-white text-7xl font-bold">?</span>
+                </div>
+                <div class="absolute -top-4 right-20 bg-white p-4 rounded-xl shadow-lg border border-slate-50">
+                    <p class="text-[10px] text-slate-400 font-bold uppercase">Accuracy Rate</p>
+                    <p class="text-blue-600 font-bold">98.4%</p>
+                </div>
+            </div>
+        </header>
+         <h2 id="available-tests" class="text-2xl font-bold mb-6">Available Tests</h2>
+        <div id="quiz-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            </div>
+    </section>
+     <section id="quiz-screen" class="hidden max-w-4xl mx-auto p-6 mt-4">
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 mb-8">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Current Progress</p>
+                    <h2 class="text-2xl font-bold mt-1 text-slate-800">
+                        Question <span id="current-idx">1</span> <span class="text-slate-300 text-lg font-normal">of 5</span>
+                    </h2>
+                </div>
+                <div class="relative w-16 h-16 flex flex-col items-center justify-center border-4 border-blue-600 rounded-full">
+                    <span id="timer" class="font-bold text-blue-600 text-xl leading-none">45</span>
+                    <span class="text-[7px] font-bold text-slate-400 uppercase">Sec</span>
+                </div>
+            </div>
+            <div class="mt-6 w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-blue-600 h-full transition-all duration-500" style="width: 20%"></div>
+            </div>
+            <div class="flex justify-between mt-2 text-[10px] font-bold uppercase text-blue-600">
+                <span class="italic">Stay focused and win!</span>
+                <span id="percent-complete">20% Complete</span>
+            </div>
+        </div>
+        <div class="text-center mb-10">
+            <span id="difficulty-tag" class="bg-blue-50 text-blue-600 text-[10px] font-bold px-3 py-1 rounded-full uppercase mb-4 inline-block tracking-widest">
+                Medium
+            </span>
+            <h3 id="question-text" class="text-3xl font-bold max-w-2xl mx-auto leading-snug text-slate-800">
+                Loading your question...
+            </h3>
+        </div>
+
+        <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            </div>
+
+        <div class="flex justify-between items-center mt-12 pt-8 border-t border-slate-100">
+            <button class="text-slate-400 font-bold text-sm flex items-center gap-2 hover:text-slate-600">
+                🏳 Report Issue
+            </button>
+            <div class="flex gap-4">
+                <button class="bg-slate-100 text-slate-600 px-6 py-3 rounded-xl font-bold text-sm hover:bg-slate-200 transition" onclick="handleNext()">
+                    Skip
+                </button>
+                <button id="next-btn" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold text-sm shadow-lg shadow-blue-100 hover:bg-blue-700 transition" onclick="handleNext()">
+                    Next Question ➔
+                </button>
+            </div>
+        </div>
+    </section>
+  <section id="leaderboard-section" class="hidden max-w-2xl mx-auto p-6 mt-10 text-center">
+        <h2 class="text-4xl font-extrabold mb-2 text-slate-800">Quiz Complete!</h2>
+        <p class="text-slate-500 mb-8 font-medium">Here is how you performed compared to others.</p>
+        
+        <div class="bg-white rounded-3xl p-10 shadow-xl border border-slate-100 mb-8 relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="text-7xl font-black text-blue-600 mb-2" id="final-score">0/5</div>
+                <p class="text-slate-400 font-bold uppercase tracking-widest text-xs">Your Final Result</p>
+            </div>
+            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-blue-50 rounded-full z-0 opacity-50"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden text-left">
+            <table class="w-full">
+                <thead class="bg-slate-50 border-b border-slate-100">
+                    <tr>
+                        <th class="p-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Rank</th>
+                        <th class="p-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Player</th>
+                        <th class="p-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest text-right">Score</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body" class="text-slate-700">
+                    </tbody>
+            </table>
+        </div>
+
+        <button onclick="showSection('landing')" class="mt-10 bg-blue-600 text-white px-10 py-4 rounded-xl font-bold shadow-lg shadow-blue-100 hover:bg-blue-700 transition">
+            Try Another Quiz
+        </button>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

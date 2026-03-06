@@ -1,0 +1,23 @@
+{
+  "javascript": [
+    { "id": 1, "question": "Which keyword is used to declare a block-scoped variable?", "options": ["var", "let", "global", "assign"], "answer": "let", "difficulty": "Easy" },
+    { "id": 2, "question": "What is the output of '2' + 2?", "options": ["4", "22", "NaN", "Error"], "answer": "22", "difficulty": "Medium" },
+    { "id": 3, "question": "Which method removes the last element from an array?", "options": ["push()", "shift()", "pop()", "slice()"], "answer": "pop()", "difficulty": "Easy" },
+    { "id": 4, "question": "What does DOM stand for?", "options": ["Document Object Model", "Data Object Management", "Digital Ornate Media", "Document Output Module"], "answer": "Document Object Model", "difficulty": "Medium" },
+    { "id": 5, "question": "Which of these is NOT a primitive data type?", "options": ["String", "Boolean", "Object", "Number"], "answer": "Object", "difficulty": "Hard" }
+  ],
+  "history": [
+    { "id": 1, "question": "Who was the first emperor of Rome?", "options": ["Augustus", "Julius Caesar", "Nero", "Tiberius"], "answer": "Augustus", "difficulty": "Medium" },
+    { "id": 2, "question": "In which year did WWII end?", "options": ["1942", "1945", "1948", "1950"], "answer": "1945", "difficulty": "Easy" },
+    { "id": 3, "question": "The Magna Carta was signed in which country?", "options": ["France", "Spain", "England", "Germany"], "answer": "England", "difficulty": "Medium" },
+    { "id": 4, "question": "Who was the primary author of the Declaration of Independence?", "options": ["George Washington", "John Adams", "Thomas Jefferson", "Benjamin Franklin"], "answer": "Thomas Jefferson", "difficulty": "Medium" },
+    { "id": 5, "question": "Which empire was ruled by Mansa Musa?", "options": ["Mali Empire", "Ottoman Empire", "Aztec Empire", "Roman Empire"], "answer": "Mali Empire", "difficulty": "Hard" }
+  ],
+  "science": [
+        { "question": "What is the chemical symbol for Gold?", "options": ["Gd", "Au", "Ag", "Fe"], "answer": "Au", "difficulty": "Easy" },
+        { "question": "Which planet is known as the Red Planet?", "options": ["Mars", "Jupiter", "Venus", "Saturn"], "answer": "Mars", "difficulty": "Easy" },
+        { "question": "What is the powerhouse of the cell?", "options": ["Nucleus", "Ribosome", "Mitochondria", "Lysosome"], "answer": "Mitochondria", "difficulty": "Medium" },
+        { "question": "What is the speed of light?", "options": ["300,000 km/s", "150,000 km/s", "500,000 km/s", "1,000,000 km/s"], "answer": "300,000 km/s", "difficulty": "Hard" },
+        { "question": "Which element has the atomic number 1?", "options": ["Helium", "Oxygen", "Hydrogen", "Carbon"], "answer": "Hydrogen", "difficulty": "Easy" }
+    ]
+}
