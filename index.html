@@ -9,7 +9,7 @@
 </head>
 <body class="bg-slate-50 font-sans text-slate-900 ">
 
-    <nav class="flex justify-between items-center p-6 max-w-7xl mx-auto">
+  <nav class="flex justify-between items-center p-6 max-w-7xl mx-auto">
         <div class="flex items-center gap-2 text-blue-600 font-bold text-xl cursor-pointer" onclick="showSection('landing')">
             <span class="bg-blue-600 text-white p-1 rounded-md text-sm">⚡</span> QuizMaster
         </div>
@@ -33,16 +33,29 @@
                     Start Quiz ➔
                 </button>
             </div>
-            <div class="md:w-1/2 flex justify-center relative mt-12 md:mt-0">
-                <div class="w-64 h-64 bg-blue-600 rounded-3xl flex items-center justify-center shadow-2xl">
-                    <span class="text-white text-7xl font-bold">?</span>
-                </div>
-                <div class="absolute -top-4 right-20 bg-white p-4 rounded-xl shadow-lg border border-slate-50">
-                    <p class="text-[10px] text-slate-400 font-bold uppercase">Accuracy Rate</p>
-                    <p class="text-blue-600 font-bold">98.4%</p>
-                </div>
+           <div class="md:w-1/2 flex justify-center relative mt-20 md:mt-0">
+        <div class="relative w-80 h-80 bg-blue-600 rounded-[40px] shadow-2xl flex items-center justify-center">
+             <div class="absolute top-6 right-8 flex gap-2">
+                <div class="w-2 h-2 rounded-full bg-orange-400"></div>
+                <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                <div class="w-2 h-2 rounded-full bg-blue-400"></div>
             </div>
-        </header>
+            <div class="border-4 border-white/40 rounded-2xl p-6">
+                <span class="text-white text-6xl font-bold">?</span>
+            </div>
+            <div class="absolute -top-10 -left-6 bg-white p-5 rounded-[20px] shadow-2xl border border-slate-50 text-center min-w-[120px]">
+                <p class="text-[10px] text-slate-400 font-black uppercase tracking-tighter">Accuracy Rate</p>
+                <p class="text-blue-600 text-2xl font-black">98.4%</p>
+            </div>
+            <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-[24px] shadow-2xl">
+                <span class="text-3xl">🏆</span>
+            </div>
+        </div>
+    </div>
+            </div>
+        </header> 
+     
+    
          <h2 id="available-tests" class="text-2xl font-bold mb-6">Available Tests</h2>
         <div id="quiz-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
             </div>
